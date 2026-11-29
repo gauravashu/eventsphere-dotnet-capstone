@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EventSphere.Api/EventSphere.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventSphere.Tests/EventSphere.Tests.csproj" />
+  </Folder>
+</Solution>

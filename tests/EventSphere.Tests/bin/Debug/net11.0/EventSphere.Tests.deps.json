@@ -9,6 +9,7 @@
       "EventSphere.Tests/1.0.0": {
         "dependencies": {
           "EventSphere.Api": "1.0.0",
+          "Microsoft.EntityFrameworkCore.InMemory": "11.0.0",
           "Microsoft.NET.Test.Sdk": "17.14.1",
           "xunit": "2.9.3"
         },
@@ -98,6 +99,18 @@
             "assemblyVersion": "11.0.0.0",
             "fileVersion": "11.0.26.53018",
             "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.InMemory/11.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.EntityFrameworkCore.InMemory.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.EntityFrameworkCore.InMemory.dll"
           }
         }
       },
@@ -944,6 +957,13 @@
       "sha512": "sha512-iL0D3Dohk6bNYIHSM3VhvDXrJ+WXs7yMBVv+4L1ozxbsDmohG0T3ogd0mLgWBofu49BHGOgfFKgSGLsOirsjoQ==",
       "path": "microsoft.entityframeworkcore.abstractions/11.0.0",
       "hashPath": "microsoft.entityframeworkcore.abstractions.11.0.0.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.InMemory/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5S6FD3sP3sJuiUy4iBUvhwEv5xdpj5If/kh/kns/1hIbtUeDQZFB3McZaRU+YToVwoFPy2k7pcU4Bg5+8QEO9Q==",
+      "path": "microsoft.entityframeworkcore.inmemory/11.0.0",
+      "hashPath": "microsoft.entityframeworkcore.inmemory.11.0.0.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore.Relational/11.0.0": {
       "type": "package",

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "+C6FaLvHEY0=",
+  "dgSpecHash": "A2/zfokTrPM=",
   "success": true,
   "projectFilePath": "/Users/abhishekgaurav/Documents/Projects/eventsphere-dotnet-capstone/tests/EventSphere.Tests/EventSphere.Tests.csproj",
   "expectedPackageFiles": [
@@ -15,6 +15,7 @@
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore/11.0.0/microsoft.entityframeworkcore.11.0.0.nupkg.sha512",
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.abstractions/11.0.0/microsoft.entityframeworkcore.abstractions.11.0.0.nupkg.sha512",
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.analyzers/11.0.0/microsoft.entityframeworkcore.analyzers.11.0.0.nupkg.sha512",
+    "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.inmemory/11.0.0/microsoft.entityframeworkcore.inmemory.11.0.0.nupkg.sha512",
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.relational/11.0.0/microsoft.entityframeworkcore.relational.11.0.0.nupkg.sha512",
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.sqlite/11.0.0/microsoft.entityframeworkcore.sqlite.11.0.0.nupkg.sha512",
     "/Users/abhishekgaurav/.nuget/packages/microsoft.entityframeworkcore.sqlite.core/11.0.0/microsoft.entityframeworkcore.sqlite.core.11.0.0.nupkg.sha512",

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventSphere.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bcc907bbc0ef7865dd647807b6ff60f9e0a3325e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f70fd4a8b5c5275e08b05a45d7c3e077a8d5f8a")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventSphere.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventSphere.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

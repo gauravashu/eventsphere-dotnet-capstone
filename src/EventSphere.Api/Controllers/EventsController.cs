@@ -19,7 +19,6 @@ public class EventsController : ControllerBase
         _context = context;
     }
 
-    // Sab log published events dekh sakte hain; Admin/Organiser saare events dekh sakte hain
     [HttpGet]
     public async Task<IActionResult> GetEvents([FromQuery] bool includeAll = false)
     {

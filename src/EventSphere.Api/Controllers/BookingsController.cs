@@ -31,12 +31,10 @@ public class BookingsController : ControllerBase
         if (ev == null) return NotFound("Event not found.");
         if (ev.Status != "Published") return BadRequest("Cannot book an unpublished or cancelled event.");
 
-        // Duplicate registration check
         var existing = ev.Bookings.FirstOrDefault(b => b.UserId == userId && b.Status != "Cancelled");
         if (existing != null)
             return BadRequest("You have already registered for this event.");
 
-        // Capacity control + Waitlist support
         var confirmedCount = ev.Bookings.Count(b => b.Status == "Confirmed");
         var status = confirmedCount < ev.Capacity ? "Confirmed" : "Waitlisted";
 
@@ -68,7 +66,6 @@ public class BookingsController : ControllerBase
         var wasConfirmed = booking.Status == "Confirmed";
         booking.Status = "Cancelled";
 
-        // Agar confirmed seat khali hui hai, toh pehle waitlisted user ko promote karo
         if (wasConfirmed)
         {
             var nextWaitlisted = await _context.Bookings

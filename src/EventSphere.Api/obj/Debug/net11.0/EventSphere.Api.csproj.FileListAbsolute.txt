@@ -178,3 +178,4 @@
 /Users/abhishekgaurav/Documents/Projects/eventsphere-dotnet-capstone/src/EventSphere.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 /Users/abhishekgaurav/Documents/Projects/eventsphere-dotnet-capstone/src/EventSphere.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Tokens.dll
 /Users/abhishekgaurav/Documents/Projects/eventsphere-dotnet-capstone/src/EventSphere.Api/bin/Debug/net11.0/System.IdentityModel.Tokens.Jwt.dll
+/Users/abhishekgaurav/Documents/Projects/eventsphere-dotnet-capstone/src/EventSphere.Api/obj/Debug/net11.0/compressed/loubtdx017-{0}-bd9922bwzu-bd9922bwzu.gz

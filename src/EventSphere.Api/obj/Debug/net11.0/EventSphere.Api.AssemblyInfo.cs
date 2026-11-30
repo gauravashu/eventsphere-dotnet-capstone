@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventSphere.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f70fd4a8b5c5275e08b05a45d7c3e077a8d5f8a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3dd670160304f277cc1cc5deb9e84fad066edf20")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventSphere.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventSphere.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

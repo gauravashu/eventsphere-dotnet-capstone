@@ -3,3 +3,7 @@
 *.db
 *.db-shm
 *.db-wal
+
+# Build artifacts
+[Bb]in/
+[Oo]bj/

@@ -2,6 +2,8 @@
 
 **EventSphere** is a full-stack role-based Event Management System built with **ASP.NET Core Web API (.NET)**, **Entity Framework Core (SQLite)**, **JWT Authentication**, and a **Role-Based Single Page Application (SPA)** for **XYZ Events Pvt Ltd**.
 
+**Live Azure App:** https://eventsphere-ashish-2026-h2drg8hxhvc7d2ct.centralindia-01.azurewebsites.net
+
 ## Business Problem Solved
 Replaces manual Excel, email, and Teams event tracking with a centralized platform providing:
 - **Duplicate Registration Prevention**

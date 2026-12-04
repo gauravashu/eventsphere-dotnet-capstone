@@ -3,206 +3,428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EventSphere | XYZ Events Pvt Ltd</title>
+  <title>EventSphere | Enterprise Event Platform — XYZ Events Pvt Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --primary: #2563eb; --primary-dark: #1d4ed8; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --success: #16a34a; --warn: #d97706; --danger: #dc2626; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
-    .badge { background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .badge.warn { background: var(--warn); }
-    .badge.success { background: var(--success); }
-    .badge.danger { background: var(--danger); }
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
-    .kpi h2 { margin: 4px 0 0; color: var(--primary); font-size: 1.8rem; }
-    .kpi span { color: var(--muted); font-size: 0.85rem; }
-    input, select, textarea { width: 100%; padding: 9px 12px; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
-    button { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-    button:hover { background: var(--primary-dark); }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.danger { background: var(--danger); }
-    button.success { background: var(--success); }
-    button.sm { padding: 6px 11px; font-size: 0.8rem; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tab { background: #e2e8f0; color: var(--text); }
-    .tab.active { background: var(--primary); color: #fff; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { background: #f1f5f9; }
-    .alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; background: #dbeafe; color: #1e40af; font-weight: 500; }
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --accent: #0ea5e9;
+      --dark: #0f172a;
+      --dark-card: #1e293b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --warn: #f59e0b;
+      --warn-bg: #fef3c7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+    }
+    .org-pill {
+      background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #c7d2fe; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+    }
+
+    /* HERO / AUTH LANDING */
+    .landing-wrapper {
+      background: radial-gradient(circle at top right, #1e1b4b, #0f172a 65%);
+      min-height: calc(100vh - 63px);
+      display: flex;
+      align-items: center;
+      padding: 40px 24px;
+      color: #fff;
+    }
+    .landing-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+    @media (max-width: 900px) { .landing-grid { grid-template-columns: 1fr; } }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero-title { font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.03em; }
+    .hero-title span { background: linear-gradient(90deg, #818cf8, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: #94a3b8; font-size: 1.05rem; line-height: 1.6; margin-bottom: 28px; max-width: 540px; }
+    .feature-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .f-item {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px; border-radius: 10px;
+    }
+    .f-item strong { display: block; font-size: 0.9rem; color: #f8fafc; margin-bottom: 4px; }
+    .f-item span { font-size: 0.8rem; color: #94a3b8; }
+
+    .auth-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+    .auth-switch button {
+      background: transparent; color: var(--muted); border: none; padding: 9px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .auth-switch button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 13px; margin-bottom: 14px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; transition: border-color 0.15s, box-shadow 0.15s; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 8px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn.secondary { background: #e2e8f0; color: #1e293b; }
+    .btn.secondary:hover { background: #cbd5e1; }
+    .btn.success { background: var(--success); }
+    .btn.success:hover { background: #059669; }
+    .btn.danger { background: var(--danger); }
+    .btn.danger:hover { background: #dc2626; }
+    .btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 6px; }
+    .btn.full { width: 100%; padding: 11px; }
+
+    .demo-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .demo-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 10px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .demo-btn {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px;
+      text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .demo-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .demo-btn strong { display: block; font-size: 0.78rem; color: var(--text); }
+    .demo-btn span { font-size: 0.68rem; color: var(--muted); }
+
+    /* MAIN APP DASHBOARD */
+    .container { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
+    .nav-tabs {
+      display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 24px; flex-wrap: wrap; box-shadow: var(--shadow);
+    }
+    .nav-tab {
+      background: transparent; color: var(--muted); border: none; padding: 9px 18px;
+      border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .nav-tab.active { background: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+    .event-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .event-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12); }
+
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--primary-light); color: var(--primary); display: inline-block;
+    }
+    .badge.success { background: var(--success-bg); color: #065f46; }
+    .badge.warn { background: var(--warn-bg); color: #92400e; }
+    .badge.danger { background: var(--danger-bg); color: #991b1b; }
+
+    .progress-wrap { background: #e2e8f0; height: 7px; border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width 0.3s; }
+    .progress-bar.full { background: var(--warn); }
+
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cat-pill {
+      background: #fff; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .search-box { width: 250px; margin: 0; background: #fff; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      box-shadow: var(--shadow); border-top: 4px solid var(--primary);
+    }
+    .kpi-card span { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi-card h2 { margin: 8px 0 0; font-size: 1.9rem; font-weight: 800; color: var(--text); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--dark); color: #fff;
+      padding: 13px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 999; border-left: 4px solid var(--accent);
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
     .hidden { display: none !important; }
-    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .demo-box { background: #f1f5f9; padding: 12px; border-radius: 8px; margin-top: 14px; font-size: 0.85rem; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>EventSphere <span class="badge">XYZ Events Pvt Ltd</span></h1>
-    <div id="userHeader" class="hidden">
-      <span id="userInfo" style="margin-right:12px;font-size:0.9rem;"></span>
-      <button class="sm danger" onclick="logout()">Logout</button>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <span>EventSphere</span>
+      <span class="org-pill">XYZ Events Pvt Ltd</span>
+    </div>
+    <div id="userHeader" class="hidden" style="display:flex;align-items:center;gap:12px;">
+      <span id="userInfo" style="font-size:0.88rem;color:#e2e8f0;"></span>
+      <button class="btn sm danger" onclick="logout()">Sign Out</button>
     </div>
   </header>
 
-  <div class="container">
-    <div id="alertBox" class="alert hidden"></div>
+  <div id="toastBox" class="toast hidden"></div>
 
-    <!-- AUTH SECTION -->
-    <div id="authSection" style="max-width:460px;margin:30px auto;">
-      <div class="card">
-        <div class="tabs">
-          <button id="loginTabBtn" class="tab active" onclick="toggleAuth('login')">Login</button>
-          <button id="regTabBtn" class="tab" onclick="toggleAuth('register')">Register</button>
+  <!-- LANDING & AUTH VIEW -->
+  <section id="authSection" class="landing-wrapper">
+    <div class="landing-grid">
+      <div>
+        <div class="hero-eyebrow">Enterprise Event Operations Platform</div>
+        <h1 class="hero-title">Manage Events, Capacity &amp; <span>Waitlists in Real Time.</span></h1>
+        <p class="hero-sub">
+          Centralized event lifecycle management for XYZ Events Pvt Ltd — engineered with JWT Role-Based Access Control, duplicate booking prevention, and automated waitlist promotion.
+        </p>
+        <div class="feature-pills">
+          <div class="f-item">
+            <strong>Role-Based Security</strong>
+            <span>Dedicated workspaces for Super Admin, Organiser &amp; Participant.</span>
+          </div>
+          <div class="f-item">
+            <strong>Smart Capacity Engine</strong>
+            <span>Instant seat validation with FIFO automatic waitlist promotion.</span>
+          </div>
+          <div class="f-item">
+            <strong>Live Occupancy Analytics</strong>
+            <span>Real-time attendance tracking and event utilization reporting.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-switch">
+          <button id="loginTabBtn" class="active" onclick="toggleAuth('login')">Sign In</button>
+          <button id="regTabBtn" onclick="toggleAuth('register')">Create Account</button>
         </div>
 
         <form id="loginForm" onsubmit="handleLogin(event)">
-          <label>Email</label>
+          <label>Work Email</label>
           <input type="email" id="loginEmail" required placeholder="user@xyzevents.com" />
           <label>Password</label>
           <input type="password" id="loginPass" required placeholder="••••••••" />
-          <button type="submit" style="width:100%;">Sign In</button>
+          <button type="submit" class="btn full">Sign In to Workspace</button>
         </form>
 
         <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
           <label>Full Name</label>
           <input type="text" id="regName" required placeholder="Ashish Gaurav" />
-          <label>Email</label>
+          <label>Work Email</label>
           <input type="email" id="regEmail" required placeholder="ashish@xyzevents.com" />
           <label>Password</label>
           <input type="password" id="regPass" required placeholder="Min 6 characters" />
-          <label>Role</label>
+          <label>Access Role</label>
           <select id="regRole">
             <option value="Participant">Participant</option>
             <option value="EventOrganiser">Event Organiser</option>
             <option value="SuperAdmin">Super Admin</option>
           </select>
-          <button type="submit" style="width:100%;">Create Account</button>
+          <button type="submit" class="btn full">Register Account</button>
         </form>
 
-        <div class="demo-box">
-          <strong>Quick Demo Accounts (1-Click Fill):</strong><br/><br/>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="sm secondary" onclick="fillDemo('admin@xyzevents.com','Admin@123')">Super Admin</button>
-            <button type="button" class="sm secondary" onclick="fillDemo('organiser@xyzevents.com','Org@123')">Event Organiser</button>
-            <button type="button" class="sm secondary" onclick="fillDemo('user@xyzevents.com','User@123')">Participant</button>
+        <div class="demo-section">
+          <div class="demo-title">1-Click Demo Credentials</div>
+          <div class="demo-grid">
+            <div class="demo-btn" onclick="fillDemo('admin@xyzevents.com','Admin@123')">
+              <strong>Super Admin</strong>
+              <span>Full Control</span>
+            </div>
+            <div class="demo-btn" onclick="fillDemo('organiser@xyzevents.com','Org@123')">
+              <strong>Organiser</strong>
+              <span>Manage Events</span>
+            </div>
+            <div class="demo-btn" onclick="fillDemo('user@xyzevents.com','User@123')">
+              <strong>Participant</strong>
+              <span>Book Seats</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- APP DASHBOARD -->
-    <div id="appSection" class="hidden">
-      <div class="tabs">
-        <button class="tab active" id="nav-browse" onclick="showView('browse')">Browse Events</button>
-        <button class="tab" id="nav-bookings" onclick="showView('bookings')">My Bookings</button>
-        <button class="tab hidden" id="nav-manage" onclick="showView('manage')">Manage Events</button>
-        <button class="tab hidden" id="nav-reports" onclick="showView('reports')">Reports & Admin</button>
-      </div>
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="appSection" class="container hidden">
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="nav-browse" onclick="showView('browse')">Explore Events</button>
+      <button class="nav-tab" id="nav-bookings" onclick="showView('bookings')">My Bookings</button>
+      <button class="nav-tab hidden" id="nav-manage" onclick="showView('manage')">Organiser Studio</button>
+      <button class="nav-tab hidden" id="nav-reports" onclick="showView('reports')">Executive Reports</button>
+    </div>
 
-      <!-- BROWSE EVENTS -->
-      <div id="view-browse">
-        <div class="flex-between" style="margin-bottom:14px;">
-          <h2 style="margin:0;">Upcoming Published Events</h2>
-          <select id="catFilter" style="width:200px;margin:0;" onchange="loadPublishedEvents()">
-            <option value="">All Categories</option>
-            <option value="Conference">Conference</option>
-            <option value="Workshop">Workshop</option>
-            <option value="Webinar">Webinar</option>
-            <option value="Hackathon">Hackathon</option>
-            <option value="Cultural">Cultural</option>
-          </select>
+    <!-- VIEW 1: EXPLORE EVENTS -->
+    <div id="view-browse">
+      <div class="filter-bar">
+        <div class="cat-pills" id="catPills">
+          <button class="cat-pill active" onclick="setCategory('', this)">All</button>
+          <button class="cat-pill" onclick="setCategory('Conference', this)">Conference</button>
+          <button class="cat-pill" onclick="setCategory('Workshop', this)">Workshop</button>
+          <button class="cat-pill" onclick="setCategory('Hackathon', this)">Hackathon</button>
+          <button class="cat-pill" onclick="setCategory('Webinar', this)">Webinar</button>
+          <button class="cat-pill" onclick="setCategory('Cultural', this)">Cultural</button>
         </div>
-        <div id="eventsGrid" class="grid"></div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search title or venue..." oninput="renderEvents()" />
       </div>
+      <div id="eventsGrid" class="events-grid"></div>
+    </div>
 
-      <!-- MY BOOKINGS -->
-      <div id="view-bookings" class="hidden">
-        <div class="card">
-          <h2 style="margin-top:0;">My Booking History</h2>
+    <!-- VIEW 2: MY BOOKINGS -->
+    <div id="view-bookings" class="hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:14px;">
+          <h2 style="margin:0;font-size:1.2rem;">My Registrations &amp; Waitlist Status</h2>
+          <span style="font-size:0.82rem;color:var(--muted);">Cancelling a confirmed seat automatically promotes the next waitlisted user.</span>
+        </div>
+        <div style="overflow-x:auto;">
           <table>
             <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Status</th><th>Action</th></tr></thead>
             <tbody id="myBookingsBody"></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-      <!-- MANAGE EVENTS (ORGANISER / ADMIN) -->
-      <div id="view-manage" class="hidden">
-        <div class="card">
-          <h3 style="margin-top:0;">Create New Event</h3>
-          <form onsubmit="createEvent(event)">
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
-              <div><label>Title</label><input id="evTitle" required /></div>
-              <div><label>Category</label>
-                <select id="evCat">
-                  <option>Conference</option><option>Workshop</option><option>Webinar</option><option>Hackathon</option><option>Cultural</option>
-                </select>
-              </div>
-              <div><label>Location</label><input id="evLoc" required /></div>
-              <div><label>Date & Time</label><input type="datetime-local" id="evDate" required /></div>
-              <div><label>Seat Capacity</label><input type="number" id="evCap" min="1" value="30" required /></div>
+    <!-- VIEW 3: ORGANISER STUDIO -->
+    <div id="view-manage" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">Schedule New Event</h3>
+        <form onsubmit="createEvent(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div><label>Event Title</label><input id="evTitle" required placeholder="e.g., Cloud Native Summit" /></div>
+            <div><label>Category</label>
+              <select id="evCat">
+                <option>Conference</option><option>Workshop</option><option>Hackathon</option><option>Webinar</option><option>Cultural</option>
+              </select>
             </div>
-            <label>Description</label>
-            <textarea id="evDesc" rows="2" required></textarea>
-            <button type="submit">Create Event (Draft)</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-top:0;">All Events (Capacity & Lifecycle Control)</h3>
-          <table>
-            <thead><tr><th>Title</th><th>Category</th><th>Seats</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="manageEventsBody"></tbody>
-          </table>
-        </div>
-
-        <div id="participantsCard" class="card hidden">
-          <div class="flex-between">
-            <h3 style="margin:0;" id="participantsTitle">Event Participants</h3>
-            <button class="sm secondary" onclick="document.getElementById('participantsCard').classList.add('hidden')">Close</button>
+            <div><label>Location / Venue</label><input id="evLoc" required placeholder="Auditorium B / Online" /></div>
+            <div><label>Date &amp; Time</label><input type="datetime-local" id="evDate" required /></div>
+            <div><label>Max Capacity</label><input type="number" id="evCap" min="1" value="40" required /></div>
           </div>
+          <label>Description</label>
+          <textarea id="evDesc" rows="2" required placeholder="Key agenda and target audience..."></textarea>
+          <button type="submit" class="btn">Save as Draft</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Event Lifecycle &amp; Capacity Control</h3>
+        <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Booked At</th><th>Status</th></tr></thead>
-            <tbody id="participantsBody"></tbody>
+            <thead><tr><th>Title</th><th>Category</th><th>Booked / Capacity</th><th>Status</th><th>Controls</th></tr></thead>
+            <tbody id="manageEventsBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- REPORTS & ADMIN -->
-      <div id="view-reports" class="hidden">
-        <div class="kpi-grid" id="kpiGrid"></div>
-        <div class="card">
-          <h3 style="margin-top:0;">Event Occupancy & Capacity Report</h3>
+      <div id="participantsCard" class="card hidden">
+        <div class="flex-between" style="margin-bottom:12px;">
+          <h3 style="margin:0;" id="participantsTitle">Registered Participants</h3>
+          <button class="btn sm secondary" onclick="document.getElementById('participantsCard').classList.add('hidden')">Close Roster</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Participant Name</th><th>Email</th><th>Timestamp</th><th>Booking Status</th></tr></thead>
+            <tbody id="participantsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: REPORTS & ADMIN -->
+    <div id="view-reports" class="hidden">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="card">
+        <h3 style="margin-top:0;">Event Occupancy &amp; Utilization Breakdown</h3>
+        <div style="overflow-x:auto;">
           <table>
             <thead><tr><th>Event</th><th>Category</th><th>Status</th><th>Confirmed / Capacity</th><th>Waitlisted</th><th>Occupancy</th></tr></thead>
             <tbody id="reportEventsBody"></tbody>
           </table>
         </div>
-        <div id="usersCard" class="card hidden">
-          <h3 style="margin-top:0;">Registered Users (Super Admin)</h3>
+      </div>
+      <div id="usersCard" class="card hidden">
+        <h3 style="margin-top:0;">Platform User Directory (Super Admin)</h3>
+        <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+            <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Assigned Role</th></tr></thead>
             <tbody id="usersBody"></tbody>
           </table>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
     const API = '/api';
     let auth = JSON.parse(localStorage.getItem('eventsphere_auth') || 'null');
+    let cachedEvents = [];
+    let selectedCategory = '';
 
-    function showAlert(msg) {
-      const box = document.getElementById('alertBox');
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
       box.textContent = msg;
       box.classList.remove('hidden');
-      setTimeout(() => box.classList.add('hidden'), 4000);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
     }
 
     function toggleAuth(mode) {
@@ -216,6 +438,7 @@
       toggleAuth('login');
       document.getElementById('loginEmail').value = email;
       document.getElementById('loginPass').value = pass;
+      showToast('Demo credentials filled — click Sign In.');
     }
 
     async function apiFetch(path, options = {}) {
@@ -234,11 +457,14 @@
       try {
         auth = await apiFetch('/auth/login', {
           method: 'POST',
-          body: JSON.stringify({ email: document.getElementById('loginEmail').value, password: document.getElementById('loginPass').value })
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value,
+            password: document.getElementById('loginPass').value
+          })
         });
         localStorage.setItem('eventsphere_auth', JSON.stringify(auth));
         initApp();
-      } catch (err) { showAlert(err.message); }
+      } catch (err) { showToast(err.message); }
     }
 
     async function handleRegister(e) {
@@ -255,7 +481,7 @@
         });
         localStorage.setItem('eventsphere_auth', JSON.stringify(auth));
         initApp();
-      } catch (err) { showAlert(err.message); }
+      } catch (err) { showToast(err.message); }
     }
 
     function logout() {
@@ -269,7 +495,7 @@
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('appSection').classList.remove('hidden');
       document.getElementById('userHeader').classList.remove('hidden');
-      document.getElementById('userInfo').innerHTML = `${auth.fullName} <span class="badge">${auth.role}</span>`;
+      document.getElementById('userInfo').innerHTML = `${auth.fullName} <span class="badge" style="margin-left:6px;">${auth.role}</span>`;
 
       const isManager = auth.role === 'EventOrganiser' || auth.role === 'SuperAdmin';
       document.getElementById('nav-manage').classList.toggle('hidden', !isManager);
@@ -291,54 +517,82 @@
       if (view === 'reports') loadReports();
     }
 
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderEvents();
+    }
+
     async function loadPublishedEvents() {
-      const events = await apiFetch('/events');
-      const cat = document.getElementById('catFilter').value;
-      const filtered = cat ? events.filter(e => e.category === cat) : events;
-      document.getElementById('eventsGrid').innerHTML = filtered.map(e => `
-        <div class="card">
-          <div class="flex-between">
-            <span class="badge">${e.category}</span>
-            <span style="font-size:0.85rem;color:var(--muted);">${new Date(e.eventDate).toLocaleDateString()}</span>
+      cachedEvents = await apiFetch('/events');
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const filtered = cachedEvents.filter(e => {
+        const matchCat = !selectedCategory || e.category === selectedCategory;
+        const matchQ = !q || e.title.toLowerCase().includes(q) || e.location.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('eventsGrid').innerHTML = filtered.map(e => {
+        const pct = e.capacity > 0 ? Math.min(100, Math.round((e.bookedSeats / e.capacity) * 100)) : 0;
+        const isFull = e.availableSeats <= 0;
+        return `
+          <div class="event-card">
+            <div>
+              <div class="flex-between">
+                <span class="badge">${e.category}</span>
+                <span style="font-size:0.8rem;font-weight:600;color:var(--muted);">${new Date(e.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              </div>
+              <h3 style="margin:12px 0 6px;font-size:1.12rem;">${e.title}</h3>
+              <p style="color:var(--muted);font-size:0.88rem;line-height:1.5;margin:0 0 12px;">${e.description}</p>
+              <div style="font-size:0.82rem;color:#334155;font-weight:500;">Venue: ${e.location}</div>
+            </div>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+              <div class="flex-between" style="font-size:0.8rem;">
+                <strong>${e.bookedSeats} / ${e.capacity} Seats Booked</strong>
+                <span style="color:${isFull ? '#d97706' : '#059669'};font-weight:700;">${isFull ? 'Waitlist Open' : e.availableSeats + ' available'}</span>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar ${isFull ? 'full' : ''}" style="width:${pct}%"></div></div>
+              <div style="margin-top:12px;text-align:right;">
+                <button class="btn sm ${isFull ? 'secondary' : ''}" onclick="bookEvent(${e.id})">${isFull ? 'Join Waitlist' : 'Reserve Seat'}</button>
+              </div>
+            </div>
           </div>
-          <h3>${e.title}</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">${e.description}</p>
-          <p style="font-size:0.85rem;">📍 ${e.location}</p>
-          <div class="flex-between" style="margin-top:12px;">
-            <strong>Seats: ${e.bookedSeats}/${e.capacity} (${e.availableSeats > 0 ? e.availableSeats + ' left' : 'Waitlist Open'})</strong>
-            <button class="sm" onclick="bookEvent(${e.id})">${e.availableSeats > 0 ? 'Register' : 'Join Waitlist'}</button>
-          </div>
-        </div>
-      `).join('') || '<p>No published events found.</p>';
+        `;
+      }).join('') || '<div class="card">No matching events found.</div>';
     }
 
     async function bookEvent(eventId) {
       try {
         const res = await apiFetch(`/bookings/${eventId}`, { method: 'POST' });
-        showAlert(res.message);
+        showToast(res.message);
         loadPublishedEvents();
-      } catch (err) { showAlert(err.message); }
+      } catch (err) { showToast(err.message); }
     }
 
     async function loadMyBookings() {
       const list = await apiFetch('/bookings/my');
       document.getElementById('myBookingsBody').innerHTML = list.map(b => `
         <tr>
-          <td>${b.eventTitle}</td>
+          <td><strong>${b.eventTitle}</strong></td>
           <td>${new Date(b.eventDate).toLocaleDateString()}</td>
           <td>${b.location}</td>
           <td><span class="badge ${b.status === 'Confirmed' ? 'success' : b.status === 'Waitlisted' ? 'warn' : 'danger'}">${b.status}</span></td>
-          <td>${b.status !== 'Cancelled' ? `<button class="sm danger" onclick="cancelBooking(${b.id})">Cancel</button>` : '-'}</td>
+          <td>${b.status !== 'Cancelled' ? `<button class="btn sm danger" onclick="cancelBooking(${b.id})">Cancel Booking</button>` : '<span style="color:var(--muted);">—</span>'}</td>
         </tr>
-      `).join('') || '<tr><td colspan="5">No bookings yet.</td></tr>';
+      `).join('') || '<tr><td colspan="5">You have not registered for any events yet.</td></tr>';
     }
 
     async function cancelBooking(id) {
       try {
         const res = await apiFetch(`/bookings/${id}`, { method: 'DELETE' });
-        showAlert(res.message);
+        showToast(res.message);
         loadMyBookings();
-      } catch (err) { showAlert(err.message); }
+      } catch (err) { showToast(err.message); }
     }
 
     async function createEvent(e) {
@@ -356,23 +610,23 @@
           })
         });
         e.target.reset();
-        showAlert('Event created as Draft! Click Publish to make it live.');
+        showToast('Event created as Draft. Click Publish to make it visible.');
         loadManageEvents();
-      } catch (err) { showAlert(err.message); }
+      } catch (err) { showToast(err.message); }
     }
 
     async function loadManageEvents() {
       const list = await apiFetch('/events?includeAll=true');
       document.getElementById('manageEventsBody').innerHTML = list.map(e => `
         <tr>
-          <td>${e.title}</td>
+          <td><strong>${e.title}</strong></td>
           <td>${e.category}</td>
           <td>${e.bookedSeats} / ${e.capacity}</td>
           <td><span class="badge ${e.status === 'Published' ? 'success' : 'warn'}">${e.status}</span></td>
           <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${e.status === 'Draft' ? `<button class="sm success" onclick="publishEvent(${e.id})">Publish</button>` : ''}
-            <button class="sm secondary" onclick="viewParticipants(${e.id}, '${e.title.replace(/'/g, '')}')">Participants</button>
-            <button class="sm danger" onclick="deleteEvent(${e.id})">Delete</button>
+            ${e.status === 'Draft' ? `<button class="btn sm success" onclick="publishEvent(${e.id})">Publish</button>` : ''}
+            <button class="btn sm secondary" onclick="viewParticipants(${e.id}, '${e.title.replace(/'/g, '')}')">Roster</button>
+            <button class="btn sm danger" onclick="deleteEvent(${e.id})">Delete</button>
           </td>
         </tr>
       `).join('');
@@ -380,43 +634,55 @@
 
     async function publishEvent(id) {
       await apiFetch(`/events/${id}/publish`, { method: 'PATCH' });
-      showAlert('Event published!');
+      showToast('Event published live!');
       loadManageEvents();
     }
 
     async function deleteEvent(id) {
       await apiFetch(`/events/${id}`, { method: 'DELETE' });
-      showAlert('Event deleted.');
+      showToast('Event removed.');
       loadManageEvents();
     }
 
     async function viewParticipants(eventId, title) {
       const list = await apiFetch(`/bookings/event/${eventId}`);
-      document.getElementById('participantsTitle').textContent = `Participants — ${title}`;
+      document.getElementById('participantsTitle').textContent = `Participant Roster — ${title}`;
       document.getElementById('participantsCard').classList.remove('hidden');
       document.getElementById('participantsBody').innerHTML = list.map(p => `
-        <tr><td>${p.participantName}</td><td>${p.participantEmail}</td><td>${new Date(p.bookingDate).toLocaleString()}</td><td>${p.status}</td></tr>
-      `).join('') || '<tr><td colspan="4">No participants registered yet.</td></tr>';
+        <tr>
+          <td><strong>${p.participantName}</strong></td>
+          <td>${p.participantEmail}</td>
+          <td>${new Date(p.bookingDate).toLocaleString()}</td>
+          <td><span class="badge ${p.status === 'Confirmed' ? 'success' : p.status === 'Waitlisted' ? 'warn' : 'danger'}">${p.status}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4">No participants registered for this event yet.</td></tr>';
     }
 
     async function loadReports() {
       const data = await apiFetch('/reports/dashboard');
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi"><span>Total Events</span><h2>${data.totalEvents}</h2></div>
-        <div class="kpi"><span>Published Events</span><h2>${data.publishedEvents}</h2></div>
-        <div class="kpi"><span>Total Users</span><h2>${data.totalUsers}</h2></div>
-        <div class="kpi"><span>Confirmed Bookings</span><h2>${data.totalConfirmedBookings}</h2></div>
-        <div class="kpi"><span>Waitlisted</span><h2>${data.totalWaitlisted}</h2></div>
+        <div class="kpi-card"><span>Total Events</span><h2>${data.totalEvents}</h2></div>
+        <div class="kpi-card" style="border-top-color:#10b981;"><span>Published Live</span><h2>${data.publishedEvents}</h2></div>
+        <div class="kpi-card" style="border-top-color:#0ea5e9;"><span>Registered Users</span><h2>${data.totalUsers}</h2></div>
+        <div class="kpi-card" style="border-top-color:#6366f1;"><span>Confirmed Bookings</span><h2>${data.totalConfirmedBookings}</h2></div>
+        <div class="kpi-card" style="border-top-color:#f59e0b;"><span>Active Waitlist</span><h2>${data.totalWaitlisted}</h2></div>
       `;
       document.getElementById('reportEventsBody').innerHTML = data.eventStats.map(e => `
-        <tr><td>${e.title}</td><td>${e.category}</td><td>${e.status}</td><td>${e.confirmed} / ${e.capacity}</td><td>${e.waitlisted}</td><td><strong>${e.occupancyPercent}%</strong></td></tr>
+        <tr>
+          <td><strong>${e.title}</strong></td>
+          <td>${e.category}</td>
+          <td><span class="badge ${e.status === 'Published' ? 'success' : 'warn'}">${e.status}</span></td>
+          <td>${e.confirmed} / ${e.capacity}</td>
+          <td>${e.waitlisted}</td>
+          <td><strong>${e.occupancyPercent}%</strong></td>
+        </tr>
       `).join('');
 
       if (auth.role === 'SuperAdmin') {
         document.getElementById('usersCard').classList.remove('hidden');
         const users = await apiFetch('/auth/users');
         document.getElementById('usersBody').innerHTML = users.map(u => `
-          <tr><td>${u.id}</td><td>${u.fullName}</td><td>${u.email}</td><td><span class="badge">${u.role}</span></td></tr>
+          <tr><td>#${u.id}</td><td><strong>${u.fullName}</strong></td><td>${u.email}</td><td><span class="badge">${u.role}</span></td></tr>
         `).join('');
       }
     }
